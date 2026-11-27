@@ -1,0 +1,15 @@
+.loader.is-leaving {
+  transition: transform 0.7s var(--ease-out-expo), opacity 0.55s ease;
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-overlay,
+  .reveal-item,
+  .loader.is-leaving,
+  .heat-shimmer {
+    transition: none !important;
+    transform: none !important;
+  }
+}

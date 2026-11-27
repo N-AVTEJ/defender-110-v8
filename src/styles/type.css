@@ -1,0 +1,37 @@
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+  font-weight: 900;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: clamp(3.4rem, 8.8vw, 8.2rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.headline .outlined {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.eyebrow {
+  color: var(--stone);
+  margin-bottom: 0.65rem;
+}
+
+.caption {
+  color: var(--stone);
+  margin-top: 0.85rem;
+  max-width: 34ch;
+  line-height: 1.55;
+}

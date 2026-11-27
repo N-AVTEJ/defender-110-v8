@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEFENDER 110 V8 — 5.0L Supercharged</title>
+    <meta
+      name="description"
+      content="An interactive scroll-driven study of the Land Rover Defender 110 V8. 5.0L Supercharged AJ-V8 Gen III. 518 PS. 625 Nm."
+    />
+    <meta property="og:title" content="DEFENDER 110 V8 — Built to be Driven" />
+    <meta
+      property="og:description"
+      content="Scroll-scrubbed photographic sequence and real-time 5.0L supercharged V8 audio engine."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b0d0c" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0d0c'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23e9e6dd' stroke-width='2'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23e0702a' font-family='monospace' font-size='24' font-weight='700'%3EV8%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-ltTrknyS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSE0tix9.css">
+  </head>
+  <body>
+    <!-- Full-screen Loader -->
+    <div id="loader" class="loader" role="dialog" aria-modal="true" aria-label="Experience loader">
+      <div class="loader__inner">
+        <div class="loader__meta mono">
+          <span>5.0L AJ-V8 GEN III</span>
+          <span id="loader-counter" class="loader__counter">000</span>
+        </div>
+        <div class="loader__wordmark-wrap">
+          <h1 class="loader__wordmark display" aria-label="DEFENDER">DEFENDER</h1>
+          <p class="loader__sub mono">110 V8 &nbsp;/&nbsp; 518 PS &nbsp;/&nbsp; 625 NM</p>
+        </div>
+        <div class="loader__bar" aria-hidden="true">
+          <div id="loader-bar-fill" class="loader__bar-fill"></div>
+        </div>
+        <div id="loader-enter-panel" class="loader__enter-panel" hidden>
+          <p class="loader__prompt mono">SOUND ON? (5.0L SUPERCHARGED V8 AUDIO)</p>
+          <div class="loader__actions">
+            <button id="enter-sound-yes" class="btn btn--primary" type="button" data-cursor="grow">
+              ENTER WITH SOUND
+            </button>
+            <button id="enter-sound-no" class="btn btn--ghost" type="button" data-cursor="grow">
+              ENTER MUTED
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Persistent Telemetry Chrome (Single hairline, zero double-border gap) -->
+    <header class="chrome-top" aria-label="Vehicle telemetry">
+      <div class="chrome-top__brand mono">
+        <span class="dot"></span>
+        <span>DEFENDER 110 V8</span>
+      </div>
+      <div class="chrome-top__specs mono">
+        <span>5.0L V8 / 518 PS / 625 NM</span>
+      </div>
+      <div class="chrome-top__stage mono" id="hud-stage">01 / APPROACH</div>
+    </header>
+
+    <!-- Left-edge 6-stage progress rail -->
+    <nav class="stage-rail" aria-label="Story progress">
+      <span class="stage-rail__tick is-active" data-tick="0"></span>
+      <span class="stage-rail__tick" data-tick="1"></span>
+      <span class="stage-rail__tick" data-tick="2"></span>
+      <span class="stage-rail__tick" data-tick="3"></span>
+      <span class="stage-rail__tick" data-tick="4"></span>
+      <span class="stage-rail__tick" data-tick="5"></span>
+    </nav>
+
+    <!-- Main Pinned Scroll Experience (exact 100vh) -->
+    <main id="experience" class="experience">
+      <section id="scroll-stage" class="scroll-stage" aria-label="Defender 110 V8 interactive story">
+        <div class="viewport-frame">
+          <canvas
+            id="sequence-canvas"
+            class="sequence-canvas"
+            aria-label="Land Rover Defender 110 V8 photographic sequence"
+          ></canvas>
+          <div id="heat-shimmer" class="heat-shimmer" aria-hidden="true"></div>
+          <div class="vignette" aria-hidden="true"></div>
+          <canvas id="grain-canvas" class="grain-canvas" aria-hidden="true"></canvas>
+
+          <!-- MOTION ASSET PENDING badge: only visible with ?dev=1 when no frames/video present (§1c) -->
+          <div id="asset-pending-badge" class="asset-pending mono" hidden>MOTION ASSET PENDING</div>
+
+          <!-- Dev HUD (ONLY shown when ?dev=1 is in URL) -->
+          <div id="dev-hud" class="dev-hud mono" hidden></div>
+
+          <!-- Stage Overlays -->
+          <div class="overlays" id="overlays">
+            <!-- Stage 1: Approach (Safe zone: bottom-left) -->
+            <article class="stage-overlay stage-overlay--1" data-stage="0">
+              <div class="overlay-block overlay-block--bottom-left">
+                <p class="eyebrow mono reveal-item">51.5074° N / 0.1278° W — SOLIHULL</p>
+                <h2 class="headline display reveal-item">
+                  <span class="solid">BUILT TO BE</span>
+                  <span class="outlined">DRIVEN.</span>
+                </h2>
+              </div>
+              <div class="scroll-cue mono reveal-item" aria-hidden="true">
+                <span>SCROLL</span>
+                <span class="scroll-cue__line"></span>
+              </div>
+            </article>
+
+            <!-- Stage 2: Door Opens (Safe zone: top-right) -->
+            <article class="stage-overlay stage-overlay--2" data-stage="1">
+              <div class="overlay-block overlay-block--top-right">
+                <p class="eyebrow mono reveal-item">02 / ACCESS</p>
+                <h2 class="headline display reveal-item">
+                  <span class="outlined">STEP</span>
+                  <span class="solid">IN.</span>
+                </h2>
+                <p class="caption mono reveal-item">
+                  EXPOSED STRUCTURAL HINGES / ALUMINIUM MONOCOQUE
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 3: Seated (Configurable % SVG callouts) -->
+            <article class="stage-overlay stage-overlay--3" data-stage="2">
+              <svg id="stage3-callouts-svg" class="callouts-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="stage3-callouts-labels" class="callouts-labels"></div>
+            </article>
+
+            <!-- Stage 4: Engine Start (Safe zone: top-left + bottom-right readout) -->
+            <article class="stage-overlay stage-overlay--4" data-stage="3">
+              <div class="overlay-block overlay-block--top-left">
+                <p class="eyebrow mono reveal-item">04 / IGNITION</p>
+                <h2 class="headline display reveal-item">
+                  <span class="solid">FIRE IT</span>
+                  <span class="outlined">UP.</span>
+                </h2>
+              </div>
+              <div class="idle-readout mono reveal-item">
+                <span class="idle-readout__label">AJ-V8 IDLE</span>
+                <span id="stage4-rpm" class="idle-readout__value">000</span>
+                <span class="idle-readout__unit">RPM</span>
+              </div>
+            </article>
+
+            <!-- Stage 5: Get Out (Safe zone: bottom-left) -->
+            <article class="stage-overlay stage-overlay--5" data-stage="4">
+              <div class="overlay-block overlay-block--bottom-left">
+                <p class="eyebrow mono reveal-item">05 / EXTERIOR</p>
+                <h2 class="headline display reveal-item">
+                  <span class="outlined">NOW,</span>
+                  <span class="solid">STEP BACK.</span>
+                </h2>
+                <p class="caption mono reveal-item">
+                  QUAD OUTBOARD EXHAUSTS / ELECTRONIC ACTIVE DIFFERENTIAL
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 6: Rear View + V8 Rev Centerpiece -->
+            <article class="stage-overlay stage-overlay--6" data-stage="5">
+              <div class="rev-console">
+                <div class="rev-console__left reveal-item">
+                  <p class="eyebrow mono">06 / 5.0L SUPERCHARGED V8</p>
+                  <div id="tach-mount" class="tach-mount"></div>
+                </div>
+                <div class="rev-console__right reveal-item">
+                  <button
+                    id="rev-button"
+                    class="rev-button"
+                    type="button"
+                    data-cursor="grow"
+                    aria-label="Hold to rev the V8 engine to 7200 RPM. Also works with Spacebar."
+                  >
+                    <svg class="rev-button__ring" viewBox="0 0 160 160" aria-hidden="true">
+                      <circle class="rev-button__track" cx="80" cy="80" r="74" />
+                      <circle id="rev-button-progress" class="rev-button__progress" cx="80" cy="80" r="74" />
+                    </svg>
+                    <span class="rev-button__text display">REV IT TO<br />7200 RPM</span>
+                    <span class="rev-button__hold mono">HOLD / SPACE</span>
+                  </button>
+                  <a
+                    href="https://www.landrover.com/vehicles/defender/index.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cta-link mono"
+                    data-cursor="grow"
+                  >
+                    BUILD YOURS <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Chrome -->
+    <footer class="chrome-bottom">
+      <div class="chrome-bottom__progress">
+        <div class="progress-track" aria-hidden="true">
+          <div id="scroll-progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="audio-caption" class="audio-caption mono" role="status" aria-live="polite"></span>
+      </div>
+      <div class="chrome-bottom__controls">
+        <span id="dev-badge" class="dev-badge mono" hidden>PROCEDURAL FALLBACK</span>
+        <button
+          id="mute-toggle"
+          class="mute-btn mono"
+          type="button"
+          data-cursor="grow"
+          aria-pressed="false"
+          aria-label="Toggle sound"
+        >
+          SOUND: ON
+        </button>
+      </div>
+    </footer>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+
+  </body>
+</html>
